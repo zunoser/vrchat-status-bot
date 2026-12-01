@@ -15,6 +15,7 @@ pnpm dev:logger
 pnpm dev:discord
 pnpm check
 pnpm typecheck
+pnpm test
 ```
 
 ## Environment
@@ -26,5 +27,7 @@ pnpm typecheck
 `apps/discord`:
 
 - `VRCHAT_AUTH`
-- `DISCORD_TOKEN`
-- `DISCORD_CHANNEL_ID`
+- `DISCORD_URL`
+- `FRIEND_USER_ID`
+- `ONLINE_MESSAGE`
+- `OFFLINE_MESSAGE`
