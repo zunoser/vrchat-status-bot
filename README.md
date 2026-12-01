@@ -26,5 +26,15 @@ pnpm typecheck
 `apps/discord`:
 
 - `VRCHAT_AUTH`
-- `DISCORD_TOKEN`
-- `DISCORD_CHANNEL_ID`
+- `DISCORD_URL`: Webhook URL
+- `FRIEND_USER_ID`
+- `ONLINE_MESSAGE` (optional)
+- `OFFLINE_MESSAGE` (optional)
+
+`VRCHAT_AUTH` は VRChat の `auth` Cookie の値(`authcookie_...`)。
+
+## 切断時の挙動
+
+VRChat との WebSocket が切れると、理由をログに出して終了コード 1 で終了する(認証切れ、サーバー側の切断、応答が途絶えた接続のいずれも同じ)。再接続はプロセスの再起動に任せているので、Docker なら `restart: unless-stopped` などを付けて動かす。
+
+`VRCHAT_AUTH` が失効している場合は `VRChat: authToken doesn't correspond with an active session` がログに出る。Cookie を取り直すまで復旧しない。

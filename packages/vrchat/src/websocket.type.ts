@@ -111,3 +111,15 @@ export const RawVRChatWebSocketEventSchema = z.object({
 export type RawVRChatWebSocketEvent = z.infer<
   typeof RawVRChatWebSocketEventSchema
 >;
+
+/**
+ * 認証切れなどのとき、VRChat はイベントの代わりにこれを 1 通送って切断する。
+ */
+export const VRChatWebSocketErrorSchema = z.object({
+  err: z.string(),
+});
+
+export const VRChatWebSocketMessageSchema = z
+  .string()
+  .transform(parseJsonContent)
+  .pipe(z.union([VRChatWebSocketErrorSchema, RawVRChatWebSocketEventSchema]));

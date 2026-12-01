@@ -15,6 +15,12 @@ vrchatClient.on("error", (error) => {
   console.error(error);
 });
 
+// 再接続は持たない。終了して、プロセスの再起動(Docker の restart など)に任せる
+vrchatClient.on("close", (code, reason) => {
+  console.error(`VRChat WebSocket closed: ${code} ${reason}`);
+  process.exitCode = 1;
+});
+
 vrchatClient.on("friend-online", (content) => {
   console.log(`Online: ${content.user.displayName}`);
 });
