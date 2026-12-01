@@ -1,4 +1,4 @@
-FROM node:24 AS runtime
+FROM node:26 AS runtime
 WORKDIR /app
 RUN npm install -g pnpm@11.9.0
 

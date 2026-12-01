@@ -9,6 +9,7 @@
     "format": "pnpm -r format",
     "lint": "pnpm -r lint",
     "typecheck": "tsc --noEmit",
+    "test": "node --test",
     "dev:logger": "pnpm --filter @vrchat-status-bot/logger dev",
     "dev:discord": "pnpm --filter @vrchat-status-bot/discord dev"
   },
@@ -24,8 +25,8 @@
   },
   "type": "module",
   "devDependencies": {
-    "@biomejs/biome": "^2.5.2",
-    "@types/node": "^26.0.0",
-    "typescript": "^6.0.3"
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }

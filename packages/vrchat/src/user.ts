@@ -1,21 +1,5 @@
 import * as z from "zod";
 
-const parseJsonContent = (value: string, ctx: z.RefinementCtx) => {
-  try {
-    return JSON.parse(value);
-  } catch {
-    ctx.addIssue({
-      code: "custom",
-      message: "Invalid JSON",
-      params: {
-        reason: "invalid_json",
-      },
-    });
-
-    return z.NEVER;
-  }
-};
-
 const BadgeSchema = z.object({
   assignedAt: z.string().nullable().optional(),
   badgeDescription: z.string(),
@@ -27,7 +11,7 @@ const BadgeSchema = z.object({
   updatedAt: z.string().nullable().optional(),
 });
 
-const UserSchema = z.object({
+export const UserSchema = z.object({
   ageVerificationStatus: z.enum(["18+", "hidden", "verified"]),
   ageVerified: z.boolean(),
   allowAvatarCopying: z.boolean(),
@@ -76,50 +60,3 @@ const UserSchema = z.object({
   username: z.string().optional(),
   worldId: z.string().optional(),
 });
-
-export const FriendOnlineSchema = z.object({
-  userId: z.string(),
-  platform: z.string(),
-  location: z.string(),
-  canRequestInvite: z.boolean(),
-  user: UserSchema,
-});
-
-export const FriendOfflineSchema = z.object({
-  userId: z.string(),
-  platform: z.string(),
-});
-
-export const VRChatWebSocketEventSchema = z.discriminatedUnion("type", [
-  z.object({
-    type: z.literal("friend-online"),
-    content: FriendOnlineSchema,
-  }),
-  z.object({
-    type: z.literal("friend-offline"),
-    content: FriendOfflineSchema,
-  }),
-]);
-
-export type VRChatWebSocketEvent = z.infer<typeof VRChatWebSocketEventSchema>;
-
-export const RawVRChatWebSocketEventSchema = z.object({
-  type: z.string(),
-  content: z.string().transform(parseJsonContent),
-});
-
-export type RawVRChatWebSocketEvent = z.infer<
-  typeof RawVRChatWebSocketEventSchema
->;
-
-/**
- * 認証切れなどのとき、VRChat はイベントの代わりにこれを 1 通送って切断する。
- */
-export const VRChatWebSocketErrorSchema = z.object({
-  err: z.string(),
-});
-
-export const VRChatWebSocketMessageSchema = z
-  .string()
-  .transform(parseJsonContent)
-  .pipe(z.union([VRChatWebSocketErrorSchema, RawVRChatWebSocketEventSchema]));
